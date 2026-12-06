@@ -20,6 +20,8 @@ def main() -> None:
     text = FORECAST
     if not (1 <= len(text) <= 140):
         raise SystemExit(f"forecast is {len(text)} chars, must be 1-140")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("forecast must be a single line, no embedded newlines")
     if text.strip() != text or not text.strip():
         raise SystemExit("forecast must be a single non-blank line")
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
